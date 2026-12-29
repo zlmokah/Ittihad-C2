@@ -273,7 +273,7 @@ def build(host, port, delay=0.0, fortify=False, name=None, out_dir=None, progres
         cmd += ["--version-file", ver]
         cmd.append(launcher)
         if progress:
-            progress("compiling payload (onefile, hidden)...")
+            progress("compiling payload...")
         proc = subprocess.run(cmd, cwd=stage, capture_output=True, timeout=600)
         if proc.returncode != 0:
             tail = (proc.stderr or proc.stdout).decode("utf-8", "replace")[-1500:]
